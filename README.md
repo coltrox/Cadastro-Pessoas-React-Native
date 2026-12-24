@@ -1,35 +1,41 @@
-Esse aplicativo foi desenvolvido em React Native para gerenciar um cadastro de pessoas, permitindo criação, leitura, edição e exclusão (CRUD), além de pesquisa de pessoas em tempo real.
+# Cadastro de Pessoas em React Native
 
-Como o problema foi resolvido:
+App de celular para cadastrar, buscar, editar e excluir pessoas.
 
-Estudei maneiras de fazer os desafios e fui concluindo um a um.
+## Tecnologias
 
-O projeto foi focado em tornar a experiência do usuário melhor e segura:
+- **React Native** e **Expo**, para o app
+- **React Navigation**, para trocar de tela
+- **JSON Server**, para simular a API e o banco de dados
 
-Busca em tempo real: A lista de pessoas é filtrada instantaneamente enquanto você digita, sem precisar de botões extras.
+## Como usar
 
-Feedback visual: O app agora avisa quando está carregando os dados ou se houve algum erro de conexão com o servidor.
+Você precisa do Node.js e do aplicativo Expo Go no celular. O celular e o computador devem estar na mesma rede Wi-Fi.
 
-Usei o JSON Server para simular um banco real.
+Baixe o projeto e instale as dependências:
 
-Como configurar o ambiente:
-
-Instale o aplicativo Expo Go no celular.
-
-Instale o pacote json-server via terminal:
-npm install -g json-server
-
-Como instalar as dependências
-Dentro da pasta do projeto, execute o comando:
+```bash
+git clone https://github.com/coltrox/Cadastro-Pessoas-React-Native.git
+cd Cadastro-Pessoas-React-Native
 npm install
+```
 
-Como executar o aplicativo
-Para rodar o projeto, você precisa de dois terminais abertos
+Em `src/servers/configApi.js`, coloque o IP do seu computador:
 
-No primeiro terminal a API simulada:
-npx json-server --watch database.json --port 8080
+```js
+export const API_URL = "http://SEU_IP:8080";
+```
 
-No segundo terminal o Expo:
+Inicie a API simulada:
+
+```bash
+npx json-server --host 0.0.0.0 --port 8080 database.json
+```
+
+Em outro terminal, inicie o app:
+
+```bash
 npx expo start
+```
 
-Escaneie o código QR gerado com o aplicativo Expo Go no seu celular ou utilize um emulador Android/iOS.
+Leia o QR code com o Expo Go.
